@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1>Task Management System</h1>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <span id="welcomeMessage"></span>
+                <button onclick="logout()" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Login Section -->
+    <div id="loginSection" class="login-section">
+        <div class="login-container">
+            <h2>Login</h2>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Login</button>
+            </form>
+            <p class="register-link">
+                Don't have an account? <a href="#" onclick="showRegisterForm()">Register here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Section -->
+    <div id="registerSection" class="login-section" style="display: none;">
+        <div class="login-container">
+            <h2>Register</h2>
+            <form id="registerForm">
+                <div class="form-group">
+                    <label for="regUsername">Username:</label>
+                    <input type="text" id="regUsername" name="username" required>
+                </div>
+                <div class="form-group">
+                    <label for="regPassword">Password:</label>
+                    <input type="password" id="regPassword" name="password" required>
+                </div>
+                <button type="submit" class="btn btn-primary">Register</button>
+            </form>
+            <p class="register-link">
+                Already have an account? <a href="#" onclick="showLoginForm()">Login here</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content" style="display: none;">
+        <div class="container">
+            <!-- Navigation Tabs -->
+            <div class="tabs">
+                <button class="tab-button active" onclick="showTab('tasks')">Tasks</button>
+                <button class="tab-button" onclick="showTab('users')" id="usersTab" style="display: none;">Users</button>
+            </div>
+
+            <!-- Tasks Tab -->
+            <div id="tasksTab" class="tab-content active">
+                <div class="section-header">
+                    <h2>Task Management</h2>
+                    <div id="taskHeaderButtons">
+                        <!-- Buttons will be dynamically added based on user role -->
+                    </div>
+                </div>
+
+                <!-- Task Form -->
+                <div id="taskForm" class="form-container" style="display: none;">
+                    <h3 id="taskFormTitle">Add New Task</h3>
+                    <form id="taskFormElement">
+                        <input type="hidden" id="taskId">
+                        <div class="form-group">
+                            <label for="taskTitle">Title:</label>
+                            <input type="text" id="taskTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDescription">Description:</label>
+                            <textarea id="taskDescription" rows="3"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskStatus">Status:</label>
+                            <select id="taskStatus">
+                                <option value="Pending">Pending</option>
+                                <option value="In-Progress">In-Progress</option>
+                                <option value="Completed">Completed</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="taskDueDate">Due Date:</label>
+                            <input type="date" id="taskDueDate">
+                        </div>
+                        <div class="form-group">
+                            <label for="taskAssignedTo">Assigned To:</label>
+                            <select id="taskAssignedTo">
+                                <option value="">Select User</option>
+                            </select>
+                            <small class="form-text text-muted">Note: Users with existing incomplete tasks cannot be assigned new tasks</small>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Save Task</button>
+                            <button type="button" onclick="hideTaskForm()" class="btn btn-secondary">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Task List -->
+                <div class="task-list">
+                    <div class="filter-section" id="taskFilterSection">
+                        <!-- Filters will be dynamically added based on user role -->
+                    </div>
+                    <div id="tasksList" class="tasks-container">
+                        <!-- Tasks will be loaded here -->
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </div>
+
+                </div>
+
+            <!-- Users Tab -->
+            <div id="usersContent" class="tab-content">
+                <div class="section-header">
+                    <h2>User Management</h2>
+                    <div id="userHeaderButtons">
+                        <!-- Buttons will be dynamically added based on user role -->
+                    </div>
+                </div>
+
+                <!-- User List -->
+                <div class="user-list">
+                    <div class="filter-section" id="userFilterSection">
+                        <!-- Filters will be dynamically added based on user role -->
+                    </div>
+                    <div id="usersList" class="users-container">
+                        <!-- Users will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Spinner -->
+    <div id="loadingSpinner" class="loading-spinner" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
